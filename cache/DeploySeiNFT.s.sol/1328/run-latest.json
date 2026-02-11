@@ -1,0 +1,7 @@
+{
+  "transactions": [
+    {
+      "rpc": "https://evm-rpc-testnet.sei-apis.com"
+    }
+  ]
+}

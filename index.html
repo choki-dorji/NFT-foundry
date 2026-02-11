@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sei NFT Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MetaMask / WalletConnect -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+    <!-- Ethers.js for blockchain interactions -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.umd.min.js" type="application/javascript"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>Sei NFT Collection</span>
+            </div>
+            <div class="wallet-section">
+                <button id="connectWalletBtn" class="btn-connect">
+                    <i class="fas fa-wallet"></i>
+                    <span>Connect Wallet</span>
+                </button>
+                <div id="walletInfo" class="wallet-info" style="display: none;">
+                    <div class="wallet-address">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="walletAddress"></span>
+                    </div>
+                    <div class="wallet-balance">
+                        <i class="fas fa-coins"></i>
+                        <span id="walletBalance">0 SEI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Exclusive NFT Collection on Sei Network</h1>
+                <p>Mint unique digital collectibles powered by Sei Blockchain</p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-layer-group"></i>
+                        <h3 id="totalSupply">0</h3>
+                        <p>Total NFTs</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <h3 id="mintPrice">0.0001</h3>
+                        <p>Mint Price (SEI)</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="ownersCount">0</h3>
+                        <p>Owners</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mint Section -->
+        <section class="mint-section">
+            <div class="mint-card">
+                <h2><i class="fas fa-plus-circle"></i> Mint Your NFT</h2>
+                <p>Each NFT is unique and stored permanently on the Sei blockchain</p>
+                
+                <div class="mint-form">
+                    <div class="form-group">
+                        <label for="tokenURI">
+                            <i class="fas fa-link"></i> Token URI (Image/JSON URL)
+                        </label>
+                        <input type="text" id="tokenURI" placeholder="https://your-image-url.com/nft.json" 
+                               value="https://drive.google.com/file/d/1UJFX4p1IYE7p77H5trzfjjHuOXuK1-av/view?usp=drive_link/1.json">
+                    </div>
+                    
+                    <div class="mint-info">
+                        <div class="info-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Price: <strong id="displayMintPrice">0.0001 SEI</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <span>Network: <strong>SEI Testnet</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mint-actions">
+                        <button id="publicMintBtn" class="btn-mint" disabled>
+                            <i class="fas fa-rocket"></i>
+                            <span>Mint NFT (0.0001 SEI)</span>
+                        </button>
+                        <button id="withdrawBtn" class="btn-withdraw" disabled>
+                            <i class="fas fa-download"></i>
+                            <span>Withdraw Funds (Owner Only)</span>
+                        </button>
+                    </div>
+                    
+                    <div id="mintStatus" class="status-message"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NFT Gallery -->
+        <section class="gallery-section">
+            <h2><i class="fas fa-images"></i> NFT Gallery</h2>
+            <div id="nftGallery" class="gallery">
+                <!-- NFTs will be loaded here -->
+                <div class="empty-gallery">
+                    <i class="fas fa-image"></i>
+                    <p>No NFTs minted yet. Be the first to mint!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contract Info -->
+        <section class="contract-info">
+            <h3><i class="fas fa-code"></i> Contract Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Contract Address:</label>
+                    <code id="contractAddress">Not Deployed</code>
+                    <button onclick="copyToClipboard('contractAddress')" class="btn-copy">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                <div class="info-item">
+                    <label>Network:</label>
+                    <span>SEI Testnet (Chain ID: 1328)</span>
+                </div>
+                <div class="info-item">
+                    <label>Contract Owner:</label>
+                    <code id="contractOwner">Not Connected</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Sei NFT Collection © 2024 | Built on Sei Blockchain</p>
+        <div class="footer-links">
+            <a href="https://docs.sei.io/" target="_blank"><i class="fas fa-book"></i> Sei Docs</a>
+            <a href="https://www.sei.io/" target="_blank"><i class="fas fa-globe"></i> Sei Network</a>
+            <a href="#" id="viewOnExplorer"><i class="fas fa-external-link-alt"></i> View on Explorer</a>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content">
+            <div class="loader"></div>
+            <p id="loadingText">Processing transaction...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
